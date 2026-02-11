@@ -1,0 +1,42 @@
+{
+  "name": "llmdocumenttrigger",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"const fs = require('fs'); if (fs.existsSync('dist')) { fs.rmSync('dist', { recursive: true, force: true }); }\"",
+    "prestart": "npm run clean && npm run build",
+    "start": "func start",
+    "test": "echo \"No tests yet...\"",
+    "test:config": "npm run build && node dist/src/test/testPipeline.js",
+    "test:e2e": "npm run build && node dist/src/test/testEndToEnd.js",
+    "test:metadata": "npm run build && node dist/src/test/testWithMetadata.js",
+    "test:apis": "npm run build && node dist/src/test/testConfigApis.js",
+    "test:docai": "npm run build && node dist/src/test/testDocumentAI.js",
+    "test:sas": "npm run build && node dist/src/test/testSasEndpoint.js",
+    "test:functions": "npm run build && node dist/src/test/testFunctionCalling.js",
+    "test:upload-hetzner": "npm run build && node dist/src/test/uploadHetzner.js",
+    "test:hetzner": "npm run build && node dist/src/test/testHetzner.js",
+    "test:post-ai-hetzner": "npm run build && node dist/src/test/testPostAiHetzner.js",
+    "test:checkpoint-hetzner": "npm run build && node dist/src/test/testCheckpointHetzner.js",
+    "test:post-ai-full": "npm run build && node dist/src/test/testPostAiHetznerFull.js",
+    "test:approval": "npm run build && node dist/src/test/testAutoApproval.js"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.7.2",
+    "@azure/storage-blob": "^12.28.0",
+    "ai": "^6.0.3",
+    "axios": "^1.12.2",
+    "dotenv": "^17.2.3",
+    "pdf-lib": "^1.17.1",
+    "tiktoken": "^1.0.22",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/json-schema": "^7.0.15",
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  },
+  "main": "dist/src/{index.js,functions/*.js}"
+}
